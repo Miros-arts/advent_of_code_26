@@ -46,7 +46,7 @@ def mult_3_most_freq_IDs(IDs: dict[str,int]) -> None:
     print(f"Third Most Frequent ID: {int(id_3)}")
 
     id_sum = int(id_1)*int(id_2)*int(id_3)                          # as the 3 ids are strings, convert them to integers, and then multiply them together
-    print(f"Multiplying the 3 highest IDs = {id_sum}")              # print the result
+    print(f"Multiplying the 3 most frequent IDs = {id_sum}")              # print the result
 
 # iterate thru the dictionary and find the ID with the lowest count
 def find_least_freq_id(IDs: dict[str,int]) -> str:
@@ -70,12 +70,12 @@ def mult_3_least_freq_IDs(IDs: dict[str,int]) -> None:
     id_3 = find_least_freq_id(dict_of_ids)
     del dict_of_ids[id_3]
 
-    print(f"First ID: {int(id_1)}")
-    print(f"Second ID: {int(id_2)}")
-    print(f"Third ID: {int(id_3)}")
+    print(f"Least Frequent ID: {int(id_1)}")
+    print(f"Second Least Frequent ID: {int(id_2)}")
+    print(f"Third Least Frequent ID: {int(id_3)}")
 
     id_sum = int(id_1)*int(id_2)*int(id_3)
-    print(f"Multiplying the 3 lowest IDs =  {id_sum}")
+    print(f"Multiplying the 3 least frequent IDs =  {id_sum}")
 
 def main () -> None:
     list_of_nums = csv_to_list('input_d1.csv')              # get the list of numbers
