@@ -10,8 +10,7 @@ def get_robot_path(filename) -> str:
 class Train:
     # create a class so I can pass values around easier
     def __init__(self, filename: str, starting_point: str) -> None:
-        self.robot_path: str = get_robot_path(filename)
-        self.location = starting_point
+        self.robot_path: str = starting_point + get_robot_path(filename)
         self.distance_traveled: int = 0
         self.path_orig_len: int = len(self.robot_path)
         self.path_curr_len: int = self.path_orig_len
@@ -45,7 +44,8 @@ class Train:
 
 
 def main():
-    filename = "test.txt"
+    #filename = "test.txt"
+    filename = "input.txt"
     trainbot = Train(filename, "r")
     print(f"waypoint order: {WAYPOINTS}")
     print(f"Starting Path: {trainbot.robot_path}")
