@@ -10,19 +10,17 @@ def get_robot_path(filename) -> str:
 class Train:
     # create a class so I can pass values around easier
     def __init__(self, filename: str, starting_point: str) -> None:
-        self.robot_path: str = starting_point + get_robot_path(filename)
+        self.starting_path: str = starting_point + get_robot_path(filename)
+        self.robot_path: str = self.starting_path
         self.distance_traveled: int = 0
-        self.path_orig_len: int = len(self.robot_path)
-        self.path_curr_len: int = self.path_orig_len
-        
 
     # where is the train now?
-    def current_waypoint(self):
-        return self.robot_path[0]
+    def current_waypoint(self):                                         
+        return self.robot_path[0]                                       # what is the first character in the path string?
 
     # where is the train going next?
     def next_waypoint(self):
-        return self.robot_path[1]
+        return self.robot_path[1]                                       # what is the next char in the path string?
 
     # move the train and track how far it moved
     def travel_to_next_waypoint(self) -> None:
@@ -34,18 +32,24 @@ class Train:
             self.distance_traveled += next_index - cur_index
         elif cur_index > next_index:                                    # if cur > next: it's going onto the next loop, so answer is (6 + next) - cur 
             self.distance_traveled += (6 + next_index) - cur_index
-        
-
+       
     # remove the previous waypoint
     def remove_last_waypoint(self) -> None:
         self.robot_path = self.robot_path[1:]
 
-
+    # what is the maximum possible path?
+    def reorder_waypoints(self) -> None:
+        messy_waypoints: str = self.starting_path         # get the full list of waypoints
+        clean_waypoints: str = ""                         # a clean slate
+        longest_order = "rvbgyo"    # roygbv              # assuming starting point of r, this would be the longest order possible. 
+        clean_waypoints = "".join(sorted(messy_waypoints, key=longest_order.index))
+        self.robot_path = clean_waypoints
+                
 
 
 def main():
-    #filename = "test.txt"
-    filename = "input.txt"
+    filename = "test.txt"
+    #filename = "input.txt"
     trainbot = Train(filename, "r")
     print(f"waypoint order: {WAYPOINTS}")
     print(f"Starting Path: {trainbot.robot_path}")
@@ -54,6 +58,12 @@ def main():
         trainbot.travel_to_next_waypoint()
         trainbot.remove_last_waypoint()
     print(trainbot.distance_traveled)
-
+    
+    trainbot.reorder_waypoints()
+    print(f"Reorganized Path: {trainbot.robot_path}")
+    while len(trainbot.robot_path) > 1:
+            trainbot.travel_to_next_waypoint()
+            trainbot.remove_last_waypoint()
+    print(trainbot.distance_traveled)
 
 main()
