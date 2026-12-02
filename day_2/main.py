@@ -4,7 +4,7 @@ WAYPOINTS: str = "roygbv"
 def get_robot_path(filename) -> str:
     with open(filename) as file:                        # now that's it's not a csv, it's a lot easier to inhale
         robot_path = file.read()
-    return robot_path
+    return robot_path                                   # return the full input as single string
 
 
 class Train:
@@ -24,43 +24,46 @@ class Train:
 
     # move the train and track how far it moved
     def travel_to_next_waypoint(self) -> None:
-        cur_index = WAYPOINTS.index(self.current_waypoint())            # find curr string index in WAYPOINTS ie: where on the loop is the train?
-        next_index = WAYPOINTS.index(self.next_waypoint())              # find next string index in WAYPOINTS is: where on the loop is it going?
-        if cur_index == next_index:                                     # if curr = next, samewaypoint, therefore add 6 to travel distance
-            self.distance_traveled += 6
+        cur_index = WAYPOINTS.index(self.current_waypoint())            # find curr string index in waypoints ie: where on the loop is the train?
+        next_index = WAYPOINTS.index(self.next_waypoint())              # find next string index in waypoints is: where on the loop is it going?
+        if cur_index == next_index:                                     # if curr = next, same waypoint, therefore add the num of waypoints to travel distance
+            self.distance_traveled += len(WAYPOINTS)
         elif cur_index < next_index:                                    # if curr < next: it's staying within a single loop, therefore distance = next - curr  
             self.distance_traveled += next_index - cur_index
-        elif cur_index > next_index:                                    # if cur > next: it's going onto the next loop, so answer is (6 + next) - cur 
-            self.distance_traveled += (6 + next_index) - cur_index
+        elif cur_index > next_index:                                    # if cur > next: it's going onto the next loop, so answer is (num waypoints + next) - cur 
+            self.distance_traveled += (len(WAYPOINTS) + next_index) - cur_index
        
     # remove the previous waypoint
     def remove_last_waypoint(self) -> None:
-        self.robot_path = self.robot_path[1:]
+        self.robot_path = self.robot_path[1:]                           # forget the first char in string ie: last waypoint
 
     # what is the maximum possible path?
     def reorder_waypoints(self) -> None:
-        messy_waypoints: str = self.starting_path         # get the full list of waypoints
-        clean_waypoints: str = ""                         # a clean slate
-        longest_order = "rvbgyo"    # roygbv              # assuming starting point of r, this would be the longest order possible. 
-        clean_waypoints = "".join(sorted(messy_waypoints, key=longest_order.index))
+        sort_order = "rvbgyo"                                            # assuming starting point of r, this would be the longest order possible. 
+        messy_waypoints: str = self.starting_path                        # get a clean list of waypoints
+        clean_waypoints: str = ""                                        # a clean slate
+        clean_waypoints = "".join(sorted(messy_waypoints, key=sort_order.index))        # sort the string into the new string using the defined sort order. Join adds the chars one at a time.
         self.robot_path = clean_waypoints
                 
 
 
 def main():
-    filename = "test.txt"
-    #filename = "input.txt"
+    # filename = "test.txt"
+    filename = "input.txt"
     trainbot = Train(filename, "r")
-    print(f"waypoint order: {WAYPOINTS}")
-    print(f"Starting Path: {trainbot.robot_path}")
 
-    while len(trainbot.robot_path) > 1:
+    print(f"waypoint order: {WAYPOINTS}")
+    print(f"Starting Path: {trainbot.robot_path} length: {len(trainbot.robot_path)}")
+    while len(trainbot.robot_path) > 1:         # while there's room on the path
         trainbot.travel_to_next_waypoint()
         trainbot.remove_last_waypoint()
-    print(trainbot.distance_traveled)
-    
+    print(trainbot.distance_traveled)           # how far did it go?
+
+    trainbot.distance_traveled = 0         # reset the counter
+
     trainbot.reorder_waypoints()
-    print(f"Reorganized Path: {trainbot.robot_path}")
+    print(f"waypoint order: {WAYPOINTS}")
+    print(f"Reorganized Path: {trainbot.robot_path} length: {len(trainbot.robot_path)}")
     while len(trainbot.robot_path) > 1:
             trainbot.travel_to_next_waypoint()
             trainbot.remove_last_waypoint()
