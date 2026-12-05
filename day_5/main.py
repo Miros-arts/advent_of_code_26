@@ -1,4 +1,6 @@
 from input import *
+from collections import deque
+import csv
 
 # in input.py:
 # each key is stored as a sub-class of Key()
@@ -31,9 +33,33 @@ def main():
     print(key_tracker)
     print(f"Sum of all numbers reachable: {sum_total}")
 
+
+    test_dictionary = key_tracker                           # all the key values from part 1
+    queue = deque(test_dictionary.keys())                   # add each key:value pair to a queue
+    sum_total_pt_2 = sum_total                              # the important bit
+    
+    while queue:
+        exist_value = queue.popleft()                       # my int in dictionary. run thru these starting at the first (aka leftmost) item in the dictionary
+        exist_key_combo = test_dictionary[exist_value]      # the key combo in dictionary
+                
+        for key in keyboard:                                                        # mash another key...
+            if key.press(exist_value) <= 0 or key.press(exist_value) > 9999:        # ...but stick within bounds of 4 chars
+                continue
+            elif key.press(exist_value) not in test_dictionary:                     # new value!
+                new_combo = exist_key_combo + key.label
+                new_value = key.press(exist_value)
+                print(f"New value! '{new_value}': {new_combo}")
+                test_dictionary[new_value] = new_combo                              # store the new value
+                queue.append(new_value)                                             # add it to the end of the queue
+                sum_total_pt_2 += new_value                                         # and sum the new value
+                                                                                    # then: we go again!
+        
+    print(f"Sum of all numbers reachable: {sum_total_pt_2}")
+    with open("output.csv", "w", newline="", encoding="utf-8") as f:                # just for fun, save the full list of numbers to a csv file
+            writer=csv.writer(f)
+            writer.writerows(test_dictionary.items())
+
 main()
 
-# while value > 0 and < 10000
-    # press key
-    # if new value
+
 
