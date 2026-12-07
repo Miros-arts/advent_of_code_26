@@ -56,14 +56,40 @@ def complete_coordinates(list_of_inst: list[list[str]]):
 
     coord_database: dict[str,list[int,int]] = known_coords.copy()
     
-    while len(coord_database) < num_of_coords:
-        pass
+    while "SHOVEL" not in coord_database:
+        for coord_1 in relative_coords:
+            # ex: coord_1 is x,y from coord_2
+            # format:  coord_1: [x, y, coord2]
+            coord_2 = relative_coords[coord_1][-1]
+            if coord_1 not in coord_database and coord_2 in coord_database:
+                x = coord_database[coord_2][0] + relative_coords[coord_1][0]
+                y = coord_database[coord_2][1] + relative_coords[coord_1][1]
+                coord_database[coord_1] = [x,y]
+
+        for coord_1 in between_coords:
+            #ex: coord_1 is between coord_2 and coord_3
+            # format: coord_1: [coord_2, coord_3]
+            coord_2 = between_coords[coord_1][0]
+            coord_3 = between_coords[coord_1][1]
+            if coord_1 not in coord_database and coord_2 in coord_database and coord_3 in coord_database:
+                coord_2_x = coord_database[coord_2][0]
+                coord_2_y = coord_database[coord_2][1]
+                
+                coord_3_x = coord_database[coord_3][0]
+                coord_3_y = coord_database[coord_3][1]
+
+                coord_1_x = int((coord_2_x + coord_3_x)/2)
+                coord_1_y = int((coord_2_y + coord_3_y)/2)
+                coord_database[coord_1] = [coord_1_x,coord_1_y]
+
+        print(coord_database)
+    return f"SHOVEL coordinates: {coord_database["SHOVEL"]}"
 
 
 def main():
 
-    file = "test.txt"
-    #file = "input.txt"
+    #file = "test.txt"
+    file = "input.txt"
 
     instructions = get_instructions(file)
     print(instructions)
@@ -71,6 +97,6 @@ def main():
     print(process_relative(instructions))
     print(process_between(instructions))
 
-    complete_coordinates(instructions)
+    print(complete_coordinates(instructions))
 
 main ()
