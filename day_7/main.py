@@ -82,4 +82,4 @@ def main():
     instructions = get_instructions(file)
     print(complete_coordinates(instructions))
 
-main ()
+main()
